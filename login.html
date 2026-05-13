@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steward Login</title>
+  <link rel="stylesheet" href="style3.css">
+  <style>
+    .login-card {
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .login-form .button {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+    }
+
+    .login-note {
+      margin-top: 12px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    #error {
+      color: #b91c1c;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Shop Steward Login</h1>
+    <p>Authorized access for steward dashboard tools</p>
+  </header>
+
+  <main class="container">
+    <section class="card login-card">
+      <h2>Sign In</h2>
+      <p class="login-note">Enter your steward username and password to continue.</p>
+
+      <div class="login-form">
+        <input type="text" id="username" placeholder="Username" autocomplete="username">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+        <button class="button" type="button" onclick="login()">Login</button>
+      </div>
+
+      <p id="error"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Union Member Portal</p>
+  </footer>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value;
+
+      if (user === "steward" && pass === "1234") {
+        sessionStorage.setItem("loggedIn", "true");
+        window.location.href = "dashboard.html";
+      } else {
+        document.getElementById("error").textContent = "Invalid login";
+      }
+    }
+
+    document.getElementById("password").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        login();
+      }
+    });
+  </script>
+
+</body>
+</html>

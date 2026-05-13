@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Union Rule Explanation Portal</title>
+  <link rel="stylesheet" href="style3.css" />
+
+  <style>
+    .accordion {
+      cursor: pointer;
+      padding: 15px;
+      font-weight: bold;
+      border: none;
+      outline: none;
+      width: 100%;
+      text-align: left;
+      background-color: #f2f2f2;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .panel {
+      display: none;
+      padding: 15px;
+      background-color: white;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <h1>Union Rule Explanation Portal</h1>
+  <p>Simple explanations of important union rules and workplace topics.</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <h2>Know Your Rights</h2>
+  <p>
+    Click each section below to expand and learn how the rules actually apply on the job.
+  </p>
+</section>
+
+<section class="card">
+
+<button class="accordion">⏰ Overtime Rules</button>
+<div class="panel">
+  <p><strong>Basic:</strong> Time and a half after 8 hours/day or 40 hours/week. Sunday = double time.</p>
+  <p><strong>12-hour shifts:</strong> After 40 hrs = 1.5x, after 52 hrs = double time.</p>
+  <p><strong>Real Life:</strong> You can be mandated for overtime based on qualifications and seniority or valunteer</p>
+</div>
+
+<button class="accordion">🔄 Flexible Work Schedules</button>
+<div class="panel">
+  <p>Company can assign 4-day, 10-hour shifts or 12-hour shifts (especially production).</p>
+  <p><strong>Real Life:</strong> Fewer days, longer hours. Newer employees more likely to be placed here.</p>
+</div>
+
+<button class="accordion">🎉 Holidays</button>
+<div class="panel">
+  <p>You cannot be forced to work holidays.</p>
+  <p>If you work → <strong>TRIPLE PAY</strong></p>
+  <p><strong>Important:</strong> Must work before and after holiday to qualify for pay.</p>
+</div>
+
+<button class="accordion">📅 Personal Days</button>
+<div class="panel">
+  <p>Up to 6 paid personal days per year.</p>
+  <p>Unused days get paid out before Christmas.</p>
+  <p><strong>Important:</strong> Approved personals days will not count as 1 point absences in attendance system.</p>
+</div>
+
+<button class="accordion">📉 Attendance Policy</button>
+<div class="panel">
+  <p>Attendance is tracked in a 12-month system. Each absence is 1 point / termination after 9 points</p>
+  <p>Repeated absences → warnings → suspension → termination.</p>
+  <p><strong>Reset:</strong> 90 days perfect attendance removes 1 point and one occurrence.</p>
+  <p><strong>Real Life:</strong> This is the #1 way people lose their job.</p>
+</div>
+
+<button class="accordion">📊 Job Bidding</button>
+<div class="panel">
+  <p>Jobs are awarded based on:</p>
+  <ul>
+    <li>Seniority</li>
+    <li>Qualification</li>
+  </ul>
+  <p><strong>Real Life:</strong> More years = better job options.</p>
+</div>
+
+<button class="accordion">💊 Drug & Alcohol Policy</button>
+<div class="panel">
+  <p><strong>Zero tolerance:</strong></p>
+  <ul>
+    <li>Under the influence at work</li>
+    <li>Refusing a test</li>
+    <li>Possession on company property</li>
+  </ul>
+  <p>→ Can result in immediate termination.</p>
+</div>
+
+<button class="accordion">⚰️ Funeral Leave</button>
+<div class="panel">
+  <p>Immediate family:</p>
+  <ul>
+    <li>3 paid days</li>
+    <li>+ 2 unpaid days</li>
+  </ul>
+  <p>Grandparent: 1 paid + 1 unpaid</p>
+</div>
+
+<button class="accordion">🏖 Vacation</button>
+<div class="panel">
+  <p>Vacation based on years of service (1–6 weeks).</p>
+  <p>Picked by seniority.</p>
+  <p><strong>Real Life:</strong> Senior workers get best time slots.</p>
+</div>
+
+<button class="accordion">🧍 Seniority (IMPORTANT)</button>
+<div class="panel">
+  <p>Controls:</p>
+  <ul>
+    <li>Layoffs</li>
+    <li>Overtime</li>
+    <li>Job bids</li>
+    <li>Vacation picks</li>
+  </ul>
+  <p><strong>Real Life:</strong> Seniority = power in this job.</p>
+</div>
+
+</section>
+
+<section class="card">
+  <h2>Need More Help?</h2>
+  <p>Check the full contract or speak to your steward.</p>
+  <div class="button-row">
+    <a class="button" href="docs/contract.pdf" target="_blank">View Contract PDF</a>
+    <a class="button" href="docs/2024-updates.pdf" target="_blank">View 2024 Updates</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Back to Home</h2>
+  <a class="button" href="index.html">Go Back</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Union Rule Explanation Portal</p>
+</footer>
+
+<script>
+  const acc = document.querySelectorAll(".accordion");
+  acc.forEach(btn => {
+    btn.addEventListener("click", function() {
+      this.classList.toggle("active");
+      const panel = this.nextElementSibling;
+      panel.style.display = panel.style.display === "block" ? "none" : "block";
+    });
+  });
+</script>
+
+</body>
+</html>

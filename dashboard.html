@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shop Steward Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css?=v3">
+  <style>
+    .mobile-topbar,
+    .mobile-nav-toggle {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow-x: hidden;
+      }
+
+      .dashboard {
+        display: block;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: min(82vw, 320px);
+        z-index: 1000;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        overflow-y: auto;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 999;
+        display: none;
+      }
+
+      .sidebar-backdrop.show {
+        display: block;
+      }
+
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #ffffff;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      .mobile-topbar h2,
+      .mobile-topbar p {
+        margin: 0;
+      }
+
+      .mobile-topbar p {
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      .mobile-nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        border: none;
+        border-radius: 10px;
+        background: #111827;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 0 14px;
+      }
+
+      .main-content {
+        width: 100%;
+        padding: 14px;
+        box-sizing: border-box;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .topbar h1 {
+        font-size: 1.6rem;
+        line-height: 1.2;
+      }
+
+      .profile-box {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .stats-grid,
+      .content-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .quick-actions button,
+      .action-btn,
+      .close-modal {
+        width: 100%;
+        min-height: 44px;
+        box-sizing: border-box;
+      }
+
+      .quick-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .table-wrapper {
+        overflow: visible;
+      }
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        display: grid;
+        gap: 12px;
+      }
+
+      tbody tr {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 14px;
+        padding: 12px;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+
+      tbody td {
+        border: none;
+        padding: 8px 0;
+        text-align: left;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        opacity: 0.7;
+        margin-bottom: 4px;
+      }
+
+      .empty-state {
+        text-align: center !important;
+      }
+
+      .empty-state::before {
+        display: none;
+      }
+
+      .modal-overlay {
+        padding: 12px;
+        box-sizing: border-box;
+      }
+
+      .modal {
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .modal-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (sessionStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="mobile-topbar">
+    <div>
+      <h2>Union Portal</h2>
+      <p>Shop Steward Dashboard</p>
+    </div>
+    <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open menu">☰</button>
+  </div>
+
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand">
+          <h2>Union Portal</h2>
+          <p>Shop Steward Dashboard</p>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#" class="active">Dashboard</a>
+          <a href="grievances.html">Grievances</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        Logged in as: Steward<br />
+        Local Union Dashboard
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <h1>Shop Steward Dashboard</h1>
+          <p>Monitor grievances, member concerns, and steward activity in one place.</p>
+        </div>
+        <div class="profile-box">
+          Welcome back, <strong>Joshua</strong>
+        </div>
+      </div>
+
+      <div id="messageBox" class="message-box info"></div>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <h3>Open Grievances</h3>
+          <div class="number" id="openCount">0</div>
+          <div class="subtext">Current active cases</div>
+        </div>
+
+        <div class="stat-card">
+          <h3>Pending Review</h3>
+          <div class="number" id="pendingCount">0</div>
+          <div class="subtext">Awaiting follow-up</div>
+        </div>
+
+        <div class="stat-card">
+          <h3>Resolved Cases</h3>
+          <div class="number" id="resolvedCount">0</div>
+          <div class="subtext">Closed or completed</div>
+        </div>
+
+        <div class="stat-card">
+          <h3>Total Grievances</h3>
+          <div class="number" id="totalCount">0</div>
+          <div class="subtext">All records loaded</div>
+        </div>
+      </section>
+
+
+
+      <section class="content-grid">
+        <div class="panel" id="grievancesSection">
+          <div class="panel-header-row">
+            <div>
+              <h2>Recent Grievances</h2>
+              <p class="panel-note">Search and filter tools are now on the Grievances page to keep this dashboard cleaner on mobile.</p>
+            </div>
+            <button type="button" class="secondary-btn" onclick="window.location.href='grievances.html'">Open Grievances Page</button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Grievance ID</th>
+                  <th>Member</th>
+                  <th>Department</th>
+                  <th>Issue</th>
+                  <th>Status</th>
+                  <th>Date Filed</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="grievanceTableBody">
+                <tr>
+                  <td colspan="7" class="empty-state">Loading grievances...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Recent Activity</h2>
+
+          <div class="activity-list" id="activityList">
+            <div class="activity-item">
+              <h4>Dashboard ready</h4>
+              <p>Your steward dashboard is wired for live grievance retrieval once your GET route is added.</p>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button type="button" onclick="window.location.href='grievance.html'">
+              + Add New Grievance
+            </button>
+            <button type="button" onclick="loadGrievances()">
+              Refresh Grievances
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3>Grievance Details</h3>
+        </div>
+        <button class="close-modal" id="closeModalBtn">Close</button>
+      </div>
+
+      <div class="modal-grid" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://al3gr05zgf.execute-api.us-east-1.amazonaws.com/grievances";
+
+    const fallbackGrievances = [
+      {
+        id: "GRV-1024",
+        fullName: "Michael Rivera",
+        employeeId: "12345",
+        department: "Production",
+        shift: "1st",
+        incidentDate: "2026-03-28",
+        incidentLocation: "Line 2",
+        issueType: "Overtime assignment dispute",
+        peopleInvolved: "Supervisor Mike",
+        description: "Member states overtime assignment was not handled according to seniority expectations.",
+        desiredResolution: "Correct the overtime assignment process.",
+        contactInfo: "michael.rivera@example.com",
+        status: "Open",
+        submittedAt: "2026-03-28T10:00:00Z"
+      },
+      {
+        id: "GRV-1023",
+        fullName: "Angela Torres",
+        employeeId: "22341",
+        department: "Warehouse",
+        shift: "2nd",
+        incidentDate: "2026-03-27",
+        incidentLocation: "Warehouse Dock",
+        issueType: "Schedule change without notice",
+        peopleInvolved: "Supervisor Allen",
+        description: "Member reports schedule was changed with insufficient notice.",
+        desiredResolution: "Restore agreed schedule and review notification process.",
+        contactInfo: "angela.torres@example.com",
+        status: "Pending",
+        submittedAt: "2026-03-27T09:15:00Z"
+      },
+      {
+        id: "GRV-1022",
+        fullName: "David Collins",
+        employeeId: "34522",
+        department: "Maintenance",
+        shift: "3rd",
+        incidentDate: "2026-03-24",
+        incidentLocation: "Maintenance Shop",
+        issueType: "Seniority posting concern",
+        peopleInvolved: "Lead mechanic and HR",
+        description: "Member raised a concern regarding interpretation of seniority for a posted opening.",
+        desiredResolution: "Review the posting and apply contract language correctly.",
+        contactInfo: "david.collins@example.com",
+        status: "Resolved",
+        submittedAt: "2026-03-24T14:30:00Z"
+      },
+      {
+        id: "GRV-1021",
+        fullName: "Jessica Morales",
+        employeeId: "44981",
+        department: "Quality Control",
+        shift: "1st",
+        incidentDate: "2026-03-22",
+        incidentLocation: "QC Lab",
+        issueType: "Disciplinary meeting representation",
+        peopleInvolved: "Supervisor Nina",
+        description: "Member states union representation was not properly offered during a disciplinary-related meeting.",
+        desiredResolution: "Void the meeting outcome and repeat with proper representation.",
+        contactInfo: "jessica.morales@example.com",
+        status: "Open",
+        submittedAt: "2026-03-22T08:45:00Z"
+      },
+      {
+        id: "GRV-1020",
+        fullName: "Anthony Cruz",
+        employeeId: "55273",
+        department: "Production",
+        shift: "2nd",
+        incidentDate: "2026-03-21",
+        incidentLocation: "Line 5",
+        issueType: "Break time policy concern",
+        peopleInvolved: "Shift supervisor",
+        description: "Member reports break timing is not being applied consistently across the area.",
+        desiredResolution: "Enforce break policy consistently for all members.",
+        contactInfo: "anthony.cruz@example.com",
+        status: "Pending",
+        submittedAt: "2026-03-21T12:20:00Z"
+      }
+    ];
+
+    let allGrievances = [];
+    let filteredGrievances = [];
+
+    const grievanceTableBody = document.getElementById("grievanceTableBody");
+    const activityList = document.getElementById("activityList");
+    const messageBox = document.getElementById("messageBox");
+
+
+    const openCount = document.getElementById("openCount");
+    const pendingCount = document.getElementById("pendingCount");
+    const resolvedCount = document.getElementById("resolvedCount");
+    const totalCount = document.getElementById("totalCount");
+
+    const detailModal = document.getElementById("detailModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalContent = document.getElementById("modalContent");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const mobileNavToggle = document.getElementById("mobileNavToggle");
+
+    function showMessage(type, text) {
+      messageBox.className = `message-box show ${type}`;
+      messageBox.textContent = text;
+    }
+
+    function hideMessage() {
+      messageBox.className = "message-box info";
+      messageBox.textContent = "";
+    }
+
+    function normalizeStatus(status) {
+      const value = (status || "").toString().trim().toLowerCase();
+
+      if (value === "open") return "Open";
+      if (value === "pending" || value === "pending review" || value === "review") return "Pending";
+      if (value === "resolved" || value === "complete" || value === "completed" || value === "closed") return "Resolved";
+
+      return "Open";
+    }
+
+    function getStatusClass(status) {
+      const normalized = normalizeStatus(status);
+
+      if (normalized === "Open") return "open";
+      if (normalized === "Pending") return "review";
+      if (normalized === "Resolved") return "resolved";
+      return "open";
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return "N/A";
+
+      const date = new Date(dateString);
+
+      if (Number.isNaN(date.getTime())) return dateString;
+
+      return date.toLocaleDateString();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function normalizeText(value) {
+      return String(value || "").trim();
+    }
+
+    function normalizeTextForMatch(value) {
+      return normalizeText(value).toLowerCase();
+    }
+
+    function normalizeGrievance(item, index) {
+      return {
+        id: normalizeText(item.id || item.grievanceId || item.caseId || `GRV-${1000 + index}`),
+        fullName: normalizeText(item.fullName || item.name || "Unknown Member"),
+        employeeId: normalizeText(item.employeeId || ""),
+        department: normalizeText(item.department || item.dept || item.Department || "Unknown"),
+        shift: normalizeText(item.shift || ""),
+        incidentDate: normalizeText(item.incidentDate || ""),
+        incidentLocation: normalizeText(item.incidentLocation || ""),
+        issueType: normalizeText(item.issueType || item.issue || item.subject || "No issue provided"),
+        peopleInvolved: normalizeText(item.peopleInvolved || ""),
+        description: normalizeText(item.description || item.details || "No description provided."),
+        desiredResolution: normalizeText(item.desiredResolution || ""),
+        contactInfo: normalizeText(item.contactInfo || ""),
+        status: normalizeStatus(item.status),
+        submittedAt: normalizeText(item.submittedAt || item.dateFiled || item.createdAt || item.timestamp || "")
+      };
+    }
+
+    function renderStats(items) {
+      const open = items.filter(item => normalizeStatus(item.status) === "Open").length;
+      const pending = items.filter(item => normalizeStatus(item.status) === "Pending").length;
+      const resolved = items.filter(item => normalizeStatus(item.status) === "Resolved").length;
+
+      openCount.textContent = open;
+      pendingCount.textContent = pending;
+      resolvedCount.textContent = resolved;
+      totalCount.textContent = items.length;
+    }
+
+    function renderActivity(items) {
+      if (!items.length) {
+        activityList.innerHTML = `
+          <div class="activity-item">
+            <h4>No recent activity</h4>
+            <p>Activity will appear here once grievances are loaded.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const recent = [...items]
+        .sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0))
+        .slice(0, 3);
+
+      activityList.innerHTML = recent.map(item => `
+        <div class="activity-item">
+          <h4>${escapeHtml(item.id)} - ${escapeHtml(item.status)}</h4>
+          <p>
+            ${escapeHtml(item.fullName)} filed a grievance in
+            ${escapeHtml(item.department)} regarding
+            ${escapeHtml(item.issueType)}.
+          </p>
+        </div>
+      `).join("");
+    }
+
+    function renderTable(items) {
+      if (!items.length) {
+        grievanceTableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">No grievances found.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      grievanceTableBody.innerHTML = items.map((item, index) => `
+        <tr>
+          <td data-label="Grievance ID">${escapeHtml(item.id)}</td>
+          <td data-label="Member">${escapeHtml(item.fullName)}</td>
+          <td data-label="Department">${escapeHtml(item.department)}</td>
+          <td data-label="Issue">${escapeHtml(item.issueType)}</td>
+          <td data-label="Status"><span class="status ${getStatusClass(item.status)}">${escapeHtml(normalizeStatus(item.status))}</span></td>
+          <td data-label="Date Filed">${escapeHtml(formatDate(item.submittedAt || item.incidentDate))}</td>
+          <td data-label="Actions">
+            <button class="action-btn view-btn" onclick="viewGrievance(${index})">View</button>
+            <select class="action-btn update-btn" onchange="handleStatusChange('${item.id}', this.value)">
+              <option value="">Change Status</option>
+              <option value="Open">Open</option>
+              <option value="Pending">Pending</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function applyFilters() {
+      filteredGrievances = [...allGrievances].sort((a, b) => {
+        const dateA = new Date(a.submittedAt || a.incidentDate || 0);
+        const dateB = new Date(b.submittedAt || b.incidentDate || 0);
+        return dateB - dateA;
+      });
+
+      renderTable(filteredGrievances);
+      renderStats(allGrievances);
+      renderActivity(filteredGrievances);
+    }
+
+    function viewGrievance(index) {
+      const item = filteredGrievances[index];
+      if (!item) return;
+
+      modalContent.innerHTML = `
+        <div class="detail-card">
+          <h4>Grievance ID</h4>
+          <p>${escapeHtml(item.id)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Status</h4>
+          <p>${escapeHtml(normalizeStatus(item.status))}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Member</h4>
+          <p>${escapeHtml(item.fullName)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Employee ID</h4>
+          <p>${escapeHtml(item.employeeId)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Department</h4>
+          <p>${escapeHtml(item.department)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Shift</h4>
+          <p>${escapeHtml(item.shift)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Incident Date</h4>
+          <p>${escapeHtml(item.incidentDate)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Location</h4>
+          <p>${escapeHtml(item.incidentLocation)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Issue</h4>
+          <p>${escapeHtml(item.issueType)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>People Involved</h4>
+          <p>${escapeHtml(item.peopleInvolved)}</p>
+        </div>
+
+        <div class="detail-card full">
+          <h4>Description</h4>
+          <p>${escapeHtml(item.description)}</p>
+        </div>
+
+        <div class="detail-card full">
+          <h4>Desired Resolution</h4>
+          <p>${escapeHtml(item.desiredResolution)}</p>
+        </div>
+
+        <div class="detail-card">
+          <h4>Contact Info</h4>
+          <p>${escapeHtml(item.contactInfo)}</p>
+        </div>
+      `;
+
+      detailModal.classList.add("show");
+    }
+
+    async function updateGrievanceStatus(id, newStatus) {
+      try {
+        const response = await fetch(`${API_URL}/${encodeURIComponent(id)}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to update status.");
+        }
+
+        showMessage("success", `Grievance updated to ${newStatus}.`);
+        loadGrievances();
+      } catch (error) {
+        console.error("Error updating grievance:", error);
+        showMessage("error", error.message || "Could not update grievance.");
+      }
+    }
+
+    function handleStatusChange(id, newStatus) {
+      if (!newStatus) return;
+
+      const confirmed = confirm(`Change status to ${newStatus}?`);
+      if (!confirmed) return;
+
+      updateGrievanceStatus(id, newStatus);
+    }
+
+    async function loadGrievances() {
+      hideMessage();
+      grievanceTableBody.innerHTML = `
+        <tr>
+          <td colspan="7" class="empty-state">Loading grievances...</td>
+        </tr>
+      `;
+
+      try {
+        let data;
+
+        if (!API_URL || API_URL === "PASTE-YOUR-GET-ENDPOINT-HERE") {
+          data = { items: fallbackGrievances };
+          showMessage("info", "Using sample grievance data for now. Add your real GET API URL later.");
+        } else {
+          const response = await fetch(API_URL);
+
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+          }
+
+          data = await response.json();
+          showMessage("success", "Grievances loaded successfully.");
+        }
+
+        const rawItems = Array.isArray(data) ? data : (data.items || []);
+        allGrievances = rawItems.map(normalizeGrievance);
+        applyFilters();
+      } catch (error) {
+        console.error("Error loading grievances:", error);
+
+        allGrievances = fallbackGrievances.map(normalizeGrievance);
+        applyFilters();
+
+        showMessage(
+          "error",
+          "Could not load live data yet. Sample data is being shown. Check your GET route, CORS, and API URL."
+        );
+      }
+    }
+
+    function openSidebar() {
+      sidebar.classList.add("open");
+      sidebarBackdrop.classList.add("show");
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove("open");
+      sidebarBackdrop.classList.remove("show");
+    }
+
+    closeModalBtn.addEventListener("click", () => {
+      detailModal.classList.remove("show");
+    });
+
+    detailModal.addEventListener("click", (event) => {
+      if (event.target === detailModal) {
+        detailModal.classList.remove("show");
+      }
+    });
+
+    if (mobileNavToggle) {
+      mobileNavToggle.addEventListener("click", openSidebar);
+    }
+
+    if (sidebarBackdrop) {
+      sidebarBackdrop.addEventListener("click", closeSidebar);
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 900) {
+          closeSidebar();
+        }
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) {
+        closeSidebar();
+      }
+    });
+
+    window.viewGrievance = viewGrievance;
+    window.showMessage = showMessage;
+    window.updateGrievanceStatus = updateGrievanceStatus;
+    window.handleStatusChange = handleStatusChange;
+    window.loadGrievances = loadGrievances;
+
+    loadGrievances();
+  </script>
+</body>
+</html>
